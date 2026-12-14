@@ -1,1 +1,115 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Betslote ❤️ Melon</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{padding:65px 15px;background:linear-gradient(135deg,#210000,#080808)}
+h1{color:#ff304f;font-size:38px}
+h2{color:#ff5269}
+section{padding:35px 18px;margin:18px auto;max-width:750px}
+.card{background:#171717;border:1px solid #64202d;border-radius:18px;padding:22px}
+.counter{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.time{background:#1c1c1c;padding:18px;border-radius:12px}
+.time strong{display:block;color:#ff5269;font-size:28px}
+button{background:#e91e45;color:white;border:0;padding:13px 22px;border-radius:25px}
+input{max-width:100%;margin:12px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:12px}
+footer{padding:30px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Betslote ❤️ Melon</h1>
+<p>Two hearts. One beautiful story.</p>
+<h2>Our Love Story</h2>
+<p>Every moment with you is special.</p>
+</header>
+
+<section class="card">
+<h2>⏳ Our Time Together</h2>
+<p>Every second is another memory.</p>
+<div class="counter">
+<div class="time"><strong id="days">0</strong>Days</div>
+<div class="time"><strong id="hours">0</strong>Hours</div>
+<div class="time"><strong id="minutes">0</strong>Minutes</div>
+<div class="time"><strong id="seconds">0</strong>Seconds</div>
+</div>
+</section>
+
+<section class="card">
+<h2>📸 Our Memories</h2>
+<p>Add your favorite photos here.</p>
+<input type="file" id="photos" accept="image/*" multiple>
+<div class="gallery" id="gallery"></div>
+</section>
+
+<section class="card">
+<h2>💌 A Letter For You</h2>
+<p>
+My Melon ❤️<br><br>
+You are one of the most beautiful parts of my life.
+Thank you for every smile, every memory, and every
+moment we share. I hope our story keeps growing
+with happiness, trust, and love.<br><br>
+Forever, Betslote ❤️
+</p>
+</section>
+
+<section class="card">
+<h2>🎬 Our Video</h2>
+<p>Add a special video from your memories.</p>
+<input type="file" id="video" accept="video/*">
+<video id="player" controls style="width:100%;display:none;border-radius:12px"></video>
+</section>
+
+<section>
+<h2>❤️ Made With Love</h2>
+<p>Betslote & Melon</p>
+</section>
+
+<footer>Our story is still being written. 🖤</footer>
+
+<script>
+// Replace this date with your confirmed meeting date.
+const startDate = new Date("2026-06-19T21:06:00+03:00");
+
+function updateCounter(){
+ const diff=Math.max(0,new Date()-startDate);
+ document.getElementById("days").textContent=Math.floor(diff/86400000);
+ document.getElementById("hours").textContent=Math.floor(diff/3600000)%24;
+ document.getElementById("minutes").textContent=Math.floor(diff/60000)%60;
+ document.getElementById("seconds").textContent=Math.floor(diff/1000)%60;
+}
+updateCounter();
+setInterval(updateCounter,1000);
+
+document.getElementById("photos").addEventListener("change",function(){
+ const gallery=document.getElementById("gallery");
+ [...this.files].forEach(file=>{
+  const img=document.createElement("img");
+  img.src=URL.createObjectURL(file);
+  gallery.appendChild(img);
+ });
+});
+
+document.getElementById("video").addEventListener("change",function(){
+ if(this.files[0]){
+  const player=document.getElementById("player");
+  player.src=URL.createObjectURL(this.files[0]);
+  player.style.display="block";
+ }
+});
+</script>
+</body>
+</html>
+
